@@ -1,0 +1,43 @@
+[package]
+name = "laravel-fcm"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+authors = ["Özkan Özcan"]
+description = "OzSuite: Firebase Cloud Messaging (FCM HTTP v1) push notification channel for Laravel Rust, with a framework-independent client"
+repository = "https://github.com/ozkanozcan/laravel-fcm-rust"
+documentation = "https://docs.rs/laravel-fcm"
+readme = "README.md"
+keywords = ["laravel", "fcm", "firebase", "push-notifications", "ozsuite"]
+categories = ["web-programming", "api-bindings"]
+include = ["src/**", "examples/**", "tests/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE", "NOTICE", ".env.example"]
+
+[features]
+default = ["laravel"]
+# The Laravel Rust integration: config section, service provider, notification channels and `fcm:test`.
+laravel = ["dep:laravel-rust"]
+
+[dependencies]
+laravel-rust = { version = "0.1", default-features = false, optional = true }
+base64 = "0.22"
+futures-util = { version = "0.3", default-features = false, features = ["alloc"] }
+# Same HTTP and TLS stack as laravel-rust, so applications compile one copy of each.
+reqwest = { version = "0.13", default-features = false, features = ["form", "json", "rustls-no-provider"] }
+ring = "0.17"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["sync", "time"] }
+tracing = "0.1"
+
+[dev-dependencies]
+rand = "0.8"
+rsa = { version = "0.9", features = ["sha2"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+wiremock = "0.6"
+
+[[example]]
+name = "notification"
+required-features = ["laravel"]
